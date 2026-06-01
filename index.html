@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribuidora Arriaga - Camarón Premium</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+rgba(0,60,80,.4),
+rgba(255,180,80,.25)
+),
+url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+background-size:cover;
+background-position:center;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.sun{
+position:absolute;
+top:60px;
+width:220px;
+height:220px;
+
+background:
+radial-gradient(
+circle,
+rgba(255,230,140,.8),
+transparent
+);
+
+filter:blur(40px);
+
+animation:float 8s infinite alternate;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(40px);
+}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:25px;
+
+padding:20px;
+
+background:
+rgba(0,0,0,.3);
+
+backdrop-filter:blur(15px);
+
+z-index:100;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+.hero{
+z-index:2;
+}
+
+.hero h1{
+font-size:70px;
+}
+
+.hero p{
+margin:20px;
+font-size:20px;
+}
+
+.puma{
+position:absolute;
+
+bottom:20px;
+
+right:10%;
+
+width:220px;
+
+filter:
+drop-shadow(
+0 0 20px
+rgba(255,255,255,.4)
+);
+
+animation:pumaMove 6s infinite;
+}
+
+@keyframes pumaMove{
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+100%{
+transform:translateY(0);
+}
+}
+
+section{
+padding:100px 10%;
+
+background:
+rgba(0,0,0,.35);
+
+backdrop-filter:blur(10px);
+
+min-height:100vh;
+}
+
+.card{
+background:
+rgba(255,255,255,.12);
+
+padding:40px;
+
+border-radius:25px;
+
+margin-bottom:40px;
+
+transition:.5s;
+}
+
+.card:hover{
+transform:
+translateY(-10px);
+
+background:
+rgba(255,255,255,.2);
+}
+
+h2{
+margin-bottom:30px;
+
+font-size:45px;
+}
+
+input,
+textarea{
+
+width:100%;
+
+padding:15px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:10px;
+}
+
+button{
+padding:15px 40px;
+
+border:none;
+
+border-radius:30px;
+
+background:#f5b75d;
+
+cursor:pointer;
+
+font-weight:bold;
+}
+
+.location{
+height:400px;
+
+border-radius:20px;
+
+overflow:hidden;
+}
+
+iframe{
+width:100%;
+height:100%;
+border:none;
+}
+
+footer{
+padding:30px;
+
+text-align:center;
+
+background:
+rgba(0,0,0,.5);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a onclick="go('inicio')">Inicio</a>
+<a onclick="go('contacto')">Contacto</a>
+<a onclick="go('ubicacion')">Ubicación</a>
+</nav>
+
+<header id="inicio">
+
+<div class="sun"></div>
+
+<div class="hero">
+
+<h1>🦐 Distribuidora Arriaga</h1>
+
+<p>
+Camarón fresco • Naturaleza • Calidad ecuatoriana
+</p>
+
+<button onclick="go('contacto')">
+Contáctanos
+</button>
+
+</div>
+
+<img
+class="puma"
+src="https://upload.wikimedia.org/wikipedia/commons/4/45/Black_panther_silhouette.svg"
+alt="Puma negro">
+
+</header>
+
+<section id="contacto">
+
+<h2>📞 Contacto</h2>
+
+<div class="card">
+
+<h3>Escríbenos</h3>
+
+<input
+placeholder="Nombre">
+
+<input
+placeholder="Correo">
+
+<textarea
+rows="5"
+placeholder="Mensaje">
+</textarea>
+
+<button onclick="enviar()">
+Enviar mensaje
+</button>
+
+</div>
+
+</section>
+
+<section id="ubicacion">
+
+<h2>📍 Ubicación - Sucursal Arriaga</h2>
+
+<div class="card">
+
+<div class="location">
+
+<iframe
+src="https://www.google.com/maps/embed?pb=!1m18">
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© Distribuidora Arriaga • Ecuador 🇪🇨  
+<br>
+Mascota oficial: Puma Negro 🐾
+
+</footer>
+
+<script>
+
+function go(id){
+
+document
+.getElementById(id)
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function enviar(){
+
+alert(
+"Mensaje enviado correctamente 🦐"
+);
+
+}
+
+</script>
+
+</body>
+</html>
